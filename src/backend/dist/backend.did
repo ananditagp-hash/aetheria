@@ -1,0 +1,198 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfilePublic = 
+ record {
+   createdAt: Timestamp;
+   id: UserId;
+   name: text;
+   onboardingAnswers: opt OnboardingAnswers;
+   onboardingComplete: bool;
+   themePreference: text;
+ };
+type UserId = principal;
+type Timestamp = int;
+type SubscriptionRecordPublic = 
+ record {
+   active: bool;
+   createdAt: Timestamp;
+   id: nat;
+   monthlyAmount: float64;
+   name: text;
+   usageScore: nat;
+ };
+type SpendingEntry = 
+ record {
+   amount: float64;
+   category: text;
+   id: nat;
+   note: text;
+   timestamp: Timestamp;
+ };
+type SavingsGoalPublic = 
+ record {
+   currentProgress: float64;
+   targetAmount: float64;
+   updatedAt: Timestamp;
+ };
+type QuickLogEntry = 
+ record {
+   areaId: LifeAreaId;
+   id: nat;
+   "text": text;
+   timestamp: Timestamp;
+ };
+type OnboardingAnswers = 
+ record {
+   communicationStyle: CommunicationStyle;
+   goodWeekDescription: text;
+   mostImbalancedArea: text;
+   mostNeglectedAreas: vec LifeAreaId;
+   oneThingToDelegate: text;
+   thingsToStopForgetting: text;
+   usesWearable: bool;
+ };
+type LifeAreaScorePublic = 
+ record {
+   areaId: LifeAreaId;
+   lastUpdated: Timestamp;
+   score: nat;
+ };
+type LifeAreaId = 
+ variant {
+   adventure;
+   career;
+   community;
+   creativity;
+   environment;
+   family;
+   finance;
+   friendship;
+   health;
+   love;
+   mind;
+   spirit;
+ };
+type LifeAreaHistoryEntry = 
+ record {
+   areaId: LifeAreaId;
+   score: nat;
+   timestamp: Timestamp;
+ };
+type LifeAreaGoalPublic = 
+ record {
+   areaId: LifeAreaId;
+   createdAt: Timestamp;
+   intention: text;
+   targetScore: nat;
+   updatedAt: Timestamp;
+ };
+type InsightType = 
+ variant {
+   cascade;
+   compensation;
+   hiddenDriver;
+   momentum;
+   seasonal;
+ };
+type CommunicationStyle = 
+ variant {
+   brief;
+   conversational;
+   detailed;
+   minimal;
+ };
+type BodyEntry = 
+ record {
+   energyLevel: nat;
+   exerciseMinutes: nat;
+   hrv: opt float64;
+   id: nat;
+   nutritionAwareness: nat;
+   sleepQuality: nat;
+   timestamp: Timestamp;
+ };
+type AriaStatePublic = 
+ record {
+   communicationStyle: CommunicationStyle;
+   lastWheelReadingAt: opt Timestamp;
+   mood: AriaMood;
+   updatedAt: Timestamp;
+ };
+type AriaMood = 
+ variant {
+   alert;
+   calm;
+   celebratory;
+   checkIn;
+   growth;
+   heavy;
+   restMode;
+ };
+type AriaInsight = 
+ record {
+   areaId: opt LifeAreaId;
+   id: nat;
+   insightType: InsightType;
+   "text": text;
+   timestamp: Timestamp;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addAriaInsight: ("text": text, areaId: opt LifeAreaId, insightType:
+   InsightType) -> (nat);
+  addQuickLog: (areaId: LifeAreaId, "text": text) -> (nat);
+  addSubscription: (name: text, monthlyAmount: float64) -> (nat);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  checkImbalanceAlerts: () -> (vec AriaInsight);
+  completeOnboarding: (answers: OnboardingAnswers) -> ();
+  deleteCallerData: () -> ();
+  exportCallerData: () -> (record {profile: opt UserProfilePublic;}) query;
+  generateWeeklyWheelReading: (previousScore: nat) -> (text);
+  getAriaInsights: (areaId: opt LifeAreaId) -> (vec AriaInsight) query;
+  getAriaState: () -> (opt AriaStatePublic) query;
+  getBodyEntries: (sinceNano: int) -> (vec BodyEntry) query;
+  getCallerUserProfile: () -> (opt UserProfilePublic);
+  getCallerUserRole: () -> (UserRole) query;
+  getCompensationPatterns: () -> (vec record {
+                                        LifeAreaId;
+                                        LifeAreaId;
+                                      }) query;
+  getHiddenDriver: () -> (opt LifeAreaId) query;
+  getLifeAreaGoals: () -> (vec LifeAreaGoalPublic) query;
+  getLifeAreaHistory: (areaId: opt LifeAreaId, sinceNano: int) ->
+   (vec LifeAreaHistoryEntry) query;
+  getLifeAreaScores: () -> (vec LifeAreaScorePublic) query;
+  getLifeScore: () -> (nat) query;
+  getMomentumAreas: () -> (vec LifeAreaId) query;
+  getNeglectedAreas: () -> (vec LifeAreaId) query;
+  getQuickLogs: (areaId: opt LifeAreaId) -> (vec QuickLogEntry) query;
+  getSavingsGoal: () -> (opt SavingsGoalPublic) query;
+  getSpendingEntries: (sinceNano: int) -> (vec SpendingEntry) query;
+  getSubscriptions: () -> (vec SubscriptionRecordPublic) query;
+  getTodaysBrief: () ->
+   (record {
+      whatMatters: text;
+      whatToRelease: text;
+      whatToWatch: text;
+    }) query;
+  getUserProfile: (user: UserId) -> (opt UserProfilePublic) query;
+  isCallerAdmin: () -> (bool) query;
+  logBodyEntry: (sleepQuality: nat, energyLevel: nat, exerciseMinutes: 
+   nat, nutritionAwareness: nat, hrv: opt float64) -> (nat);
+  logSpending: (amount: float64, category: text, note: text) -> (nat);
+  recordAriaWheelReading: () -> ();
+  saveCallerUserProfile: (name: text) -> ();
+  setAriaCommunicationStyle: (style: CommunicationStyle) -> ();
+  setAriaMood: (mood: AriaMood) -> ();
+  setLifeAreaGoal: (areaId: LifeAreaId, targetScore: nat, intention: 
+   text) -> ();
+  setThemePreference: (theme: text) -> ();
+  updateLifeAreaScore: (areaId: LifeAreaId, score: nat) -> ();
+  updateSubscription: (id: nat, usageScore: opt nat, active: opt bool,
+   monthlyAmount: opt float64) -> ();
+  upsertSavingsGoal: (targetAmount: opt float64, progress: opt float64) -> ();
+}

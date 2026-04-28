@@ -1,0 +1,224 @@
+// Version: 1.0.0
+type AriaInsight__12517293 =
+  {
+    areaId : ?LifeAreaId__534301683;
+    id : Nat;
+    insightType : InsightType__842831911;
+    text : Text;
+    timestamp : Timestamp__301639476
+  };
+type AriaMood__603264186 =
+  {#alert; #calm; #celebratory; #checkIn; #growth; #heavy; #restMode};
+type AriaState__632922449 =
+  {
+    var communicationStyle : CommunicationStyle__81481374;
+    var lastWheelReadingAt : ?Timestamp__301639476;
+    var mood : AriaMood__603264186;
+    var updatedAt : Timestamp__301639476
+  };
+type BodyEntry__946865058 =
+  {
+    energyLevel : Nat;
+    exerciseMinutes : Nat;
+    hrv : ?Float;
+    id : Nat;
+    nutritionAwareness : Nat;
+    sleepQuality : Nat;
+    timestamp : Timestamp__301639476
+  };
+type CommunicationStyle__81481374 =
+  {#brief; #conversational; #detailed; #minimal};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type InsightType__842831911 =
+  {#cascade; #compensation; #hiddenDriver; #momentum; #seasonal};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LifeAreaGoal__365507755 =
+  {
+    areaId : LifeAreaId__534301683;
+    createdAt : Timestamp__301639476;
+    var intention : Text;
+    var targetScore : Nat;
+    var updatedAt : Timestamp__301639476
+  };
+type LifeAreaHistoryEntry__428433544 =
+  {
+    areaId : LifeAreaId__534301683;
+    score : Nat;
+    timestamp : Timestamp__301639476
+  };
+type LifeAreaId__534301683 =
+  {
+    #adventure;
+    #career;
+    #community;
+    #creativity;
+    #environment;
+    #family;
+    #finance;
+    #friendship;
+    #health;
+    #love;
+    #mind;
+    #spirit
+  };
+type LifeAreaScore__39148683 =
+  {
+    areaId : LifeAreaId__534301683;
+    var lastUpdated : Timestamp__301639476;
+    var score : Nat
+  };
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OnboardingAnswers__190196746 =
+  {
+    communicationStyle : CommunicationStyle__81481374;
+    goodWeekDescription : Text;
+    mostImbalancedArea : Text;
+    mostNeglectedAreas : [LifeAreaId__534301683];
+    oneThingToDelegate : Text;
+    thingsToStopForgetting : Text;
+    usesWearable : Bool
+  };
+type QuickLogEntry__345179283 =
+  {
+    areaId : LifeAreaId__534301683;
+    id : Nat;
+    text : Text;
+    timestamp : Timestamp__301639476
+  };
+type SavingsGoal__61230184 =
+  {
+    var currentProgress : Float;
+    var targetAmount : Float;
+    var updatedAt : Timestamp__301639476
+  };
+type SpendingEntry__999320306 =
+  {
+    amount : Float;
+    category : Text;
+    id : Nat;
+    note : Text;
+    timestamp : Timestamp__301639476
+  };
+type SubscriptionRecord__768404920 =
+  {
+    var active : Bool;
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    var monthlyAmount : Float;
+    var name : Text;
+    var usageScore : Nat
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 =
+  {
+    createdAt : Timestamp__301639476;
+    id : UserId__158757552;
+    var name : Text;
+    var onboardingAnswers : ?OnboardingAnswers__190196746;
+    var onboardingComplete : Bool;
+    var themePreference : Text
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable allAriaStates :
+    {
+      var root : Node__46230540<UserId__158757552, AriaState__632922449>;
+      var size : Nat__490723111
+    };
+  stable allBodyEntries :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<BodyEntry__946865058>>;
+      var size : Nat__490723111
+    };
+  stable allGoals :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        Map__605269027<LifeAreaId__534301683,
+                                        LifeAreaGoal__365507755>>;
+      var size : Nat__490723111
+    };
+  stable allHistory :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<LifeAreaHistoryEntry__428433544>>;
+      var size : Nat__490723111
+    };
+  stable allInsights :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<AriaInsight__12517293>>;
+      var size : Nat__490723111
+    };
+  stable allLogs :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<QuickLogEntry__345179283>>;
+      var size : Nat__490723111
+    };
+  stable allSavingsGoals :
+    {
+      var root : Node__46230540<UserId__158757552, SavingsGoal__61230184>;
+      var size : Nat__490723111
+    };
+  stable allScores :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        Map__605269027<LifeAreaId__534301683,
+                                        LifeAreaScore__39148683>>;
+      var size : Nat__490723111
+    };
+  stable allSpending :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<SpendingEntry__999320306>>;
+      var size : Nat__490723111
+    };
+  stable allSubscriptions :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<SubscriptionRecord__768404920>>;
+      var size : Nat__490723111
+    };
+  stable nextBodyId : {var value : Nat};
+  stable nextInsightId : {var value : Nat};
+  stable nextLogId : {var value : Nat};
+  stable nextSpendingId : {var value : Nat};
+  stable nextSubId : {var value : Nat};
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+};

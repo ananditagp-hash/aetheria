@@ -1,0 +1,25 @@
+{
+  "overview": "Aetheria is a Human Operating System — a premium life intelligence app that tracks, visualizes, and actively supports your growth across all 12 dimensions of a meaningful life. Powered by ARIA, an emotionally intelligent AI companion, it brings together your health, finances, time, relationships, and purpose into one calm, beautiful experience that helps you feel whole — not just productive.",
+  "features": [
+    "Conversational onboarding with ARIA — 7 personalized questions configure your whole experience",
+    "Interactive Life Wheel — 12-segment circular visualization showing balance across all life dimensions",
+    "12 Life Area deep dives with scores, trends, ARIA insights, and actionable micro-suggestions",
+    "Body and Money Pillar tracking with manual data entry and visual trend summaries",
+    "Cross-area intelligence — compensation patterns, neglect cascades, and momentum windows",
+    "Life Score (0–100) calculated from all 12 areas with weekly trend graph",
+    "ARIA animated companion with 3 mood states and contextual insights",
+    "9-theme system (Midnight, Dawn, Forest, and more) with Life Wheel color adaptation",
+    "Internet Identity authentication with full data persistence"
+  ],
+  "category": "productivity",
+  "tags": [
+    "life-balance",
+    "wellness",
+    "productivity",
+    "ai-companion",
+    "data-visualization",
+    "personal-growth",
+    "habit-tracking"
+  ],
+  "last_updated": "2026-04-28T16:51:54.640Z"
+}
